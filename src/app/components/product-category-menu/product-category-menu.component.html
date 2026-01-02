@@ -1,0 +1,26 @@
+<div class="menu-sidebar-content js-scrollbar1">
+    <nav class="navbar-sidebar">
+        <ul class="list-unstyled navbar-list">
+           
+            <li *ngFor="let theCategory of productCategories">
+                <a routerLink="/category/{{theCategory.id}}" routerLinkActive="active-link">{{theCategory.categoryName}}</a>
+            </li>
+        </ul>
+    </nav>
+</div>
+
+
+
+ 
+            <!-- <li> -->
+                <!-- <a href="#">Coffee Mugs</a> -->
+                <!-- <a routerLink="/category/2" routerLinkActive="active-link">Coffee Mugs</a> -->
+            <!-- </li>
+            <li> -->
+                <!-- <a href="#">Mouse Pads</a> -->
+                <!-- <a routerLink="/category/3" routerLinkActive="active-link">Mouse Pads</a>
+            </li>
+            <li> -->
+                <!-- <a href="#">Luggage Tags</a> -->
+                <!-- <a routerLink="/category/4" routerLinkActive="active-link">Luggage Tags</a>
+            </li> -->

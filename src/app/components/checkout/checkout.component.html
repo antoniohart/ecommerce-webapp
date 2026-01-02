@@ -1,0 +1,168 @@
+<div class="main-content page-m">
+  <div class="section-content section-content-p30">
+    <div class="container-fluid">
+      <form [formGroup]="checkoutFormGroup">
+        <!-- customer information -->
+        <div formGroupName="customer" class="form-area">
+          <h3 class="title-5 m-b-20">Customer Information</h3>
+
+          <div class="row">
+            <div class="col-md-2">
+              <label for="firstName" class="control-label mb-1"
+                >First Name</label
+              >
+            </div>
+
+            <div class="col-md-9">
+              <div class="input-space">
+                <input
+                  type="text"
+                  id="firstName"
+                  class="form-control"
+                  formControlName="firstName"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- last name -->
+
+          <div class="row">
+            <div class="col-md-2">
+              <label for="lastName" class="control-label mb-1">Last Name</label>
+            </div>
+            <div class="col-md-9">
+              <div class="input-space">
+                <input
+                  type="text"
+                  id="lastName"
+                  class="form-control"
+                  formControlName="lastName"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- email -->
+          <div class="row">
+            <div class="col-md-2">
+              <label for="Email" class="control-label mb-1">Email</label>
+            </div>
+            <div class="col-md-9">
+              <div class="input-space">
+                <input
+                  type="text"
+                  id="email"
+                  class="form-control"
+                  formControlName="email"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- shipping address -->
+
+        <div formGroupName="shippingAddress" class="form-area">
+          <h3>Shipping Address</h3>
+
+          <div class="row">
+            <div class="col-md-2">
+              <label for="Country" class="control-label mb-1">Country</label>
+            </div>
+
+            <div class="col-md-9">
+              <div class="input-space">
+                <select formControlName="country">
+                  <option value="">Select Country</option>
+                  <option>To do</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- street -->
+
+          <div class="row">
+            <div class="col-md-2">
+              <label for="street" class="control-label mb-1">Street</label>
+            </div>
+            <div class="col-md-9">
+              <div class="input-space">
+                <input
+                  type="text"
+                  id="street"
+                  class="form-control"
+                  formControlName="street"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- city -->
+          <div class="row">
+            <div class="col-md-2">
+              <label for="city" class="control-label mb-1">City</label>
+            </div>
+            <div class="col-md-9">
+              <div class="input-space">
+                <input
+                  type="text"
+                  id="city"
+                  class="form-control"
+                  formControlName="city"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- state   -->
+
+          <div formGroupName="billingAddress" class="form-area">
+            <h3>State</h3>
+            <div class="row">
+              <div class="col-md-2">
+                <label for="state" class="control-label mb-1">State</label>
+              </div>
+
+              <div class="col-md-9">
+                <div class="input-space">
+                  <select formControlName="state">
+                    <option value="">Select State</option>
+                    <option>To do</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Post code -->
+            <div class="row">
+              <div class="col-md-2">
+                <label for="zipCode" class="control-label mb-1"
+                  >Post Code</label
+                >
+              </div>
+              <div class="col-md-9">
+                <div class="input-space">
+                  <input
+                    type="text"
+                    id="zipCode"
+                    class="form-control"
+                    formControlName="zipCode"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- submit button -->
+        <div class="text-center">
+          <button type="submit" class="btn btn-info" (click)="onSubmit()">
+            <span id="payment-button-amount">Purchase</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

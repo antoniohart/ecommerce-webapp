@@ -1,0 +1,10 @@
+<!-- <p *ngFor="let tempProduct of products">
+    {{ tempProduct.name }}: {{ tempProduct.unitPrice | currency:'USD' }}
+</p> -->
+
+<p *ngFor="let tempProduct of products">
+    <!-- {{ tempProduct.name }}: {{ tempProduct.unitPrice | currency:'USD':'symbol':'1.2-2' }} -->
+
+    {{ tempProduct.name }}: {{ tempProduct.unitPrice | currency:'USD':'symbol':'1.2-2' }}
+
+    </p>

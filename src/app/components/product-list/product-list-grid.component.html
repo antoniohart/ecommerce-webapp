@@ -1,0 +1,63 @@
+<div class="main-content">
+  <div class="section__content section__content--p30">
+    <div class="container-fluid">
+      <div class="row">
+        <div *ngFor="let product of products" class="col-md-3">
+          <div class="product-box">
+
+            <a routerLink="/products/{{ product.id }}">
+              <img src="{{ product.imageUrl }}" class="img-responsive">
+
+              <h1>{{ product.name }}</h1>
+
+            </a>
+
+            <div class="price">
+              {{ product.unitPrice | currency:'USD':'symbol':'1.2-2' }}
+            </div>
+
+            <button (click)="addToCart(product)" class="btn btn-primary btn-sm">Add to cart</button>
+
+          </div>
+        </div>
+        <!-- if no products found -->
+        <div *ngIf="products.length === 0" class="alert alert-warning" role="alert">
+          <h3>No products found</h3>
+        </div>
+      </div>
+
+      <!-- Pagination Controls -->
+      <div class="footer-pagination">
+        <div class="row">
+          <div class="col-md-6"></div>
+
+          <div class="col-md-6">
+            <div class="row">
+              <div class="col-md-9" style="padding-left :30%">
+
+                <ngb-pagination [collectionSize]="totalElements" [(page)]="pageNumber" [pageSize]="pageSize" 
+                [maxSize]="5"  [boundaryLinks]="true" (pageChange)="listProducts()"></ngb-pagination>
+
+              </div>
+
+              <div class="col-md-3" style="text-align: right;">
+              <span class="mr-2">Items per page: </span>
+                <select #myPageSelect (change)="updatePageSize(myPageSelect.value)">
+                  <option>2</option>
+                  <option selected="true">5</option>
+                  <option>10</option>
+                  <option>20</option>
+                  <option>50</option>
+                </select>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!-- end Pagination Controls -->
+
+    </div>
+  </div>
+</div>
+
+<!-- <table class="table table-striped"> <thead class ="thead-dark"> <tr> <th></th> <th>Name</th> <th>Price</th> <th>Units in Stock</th> </tr> </thead> <tbody> <tr *ngFor="let product of products"> <td class ="align-middle"> <img [src]="product.imageUrl" alt="{{ product.name }}" height="50" /> <td class ="align-middle">{{ product.name }}</td> <td class ="align-middle">{{ product.unitPrice | currency:'USD':'symbol':'1.2-2' }}</td> <td class ="align-middle">{{ product.unitsInStock }}</td> </tr> </tbody> -->
